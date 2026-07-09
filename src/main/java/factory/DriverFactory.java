@@ -1,12 +1,21 @@
 package factory;
 
+import java.io.IOException;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import utils.ConfigReader;
+
 public class DriverFactory {
-	 public static WebDriver initializeDriver() {
+	 public static WebDriver initializeDriver(){
+		 ConfigReader config =new ConfigReader();
 		 WebDriver driver;
-		 driver=new ChromeDriver();
+		 driver=null;
+		 if(config.getBrowser().equalsIgnoreCase("chrome")) {
+			 driver=new ChromeDriver();
+		 }
+		 driver.get(config.getUrl());
 		 return driver;
 
 	    }
