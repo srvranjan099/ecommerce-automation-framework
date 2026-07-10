@@ -15,7 +15,9 @@ public class DriverFactory {
 		 if(config.getBrowser().equalsIgnoreCase("chrome")) {
 			 driver=new ChromeDriver();
 		 }
+		 driver.manage().window().maximize();
 		 driver.get(config.getUrl());
+		 
 		 return driver;
 
 	    }

@@ -17,7 +17,8 @@ public class BaseTest {
 	}
 	
 	@AfterMethod
-	public void tearDown() {
+	public void tearDown() throws InterruptedException {
+		Thread.sleep(3000);
 		if(driver != null) {
 			driver.quit();
 		}
