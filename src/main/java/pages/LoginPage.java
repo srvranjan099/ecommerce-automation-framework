@@ -3,16 +3,13 @@ package pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
-public class LoginPage {
-	private WebDriver driver;
-	
+
+public class LoginPage extends BasePage {
 	public LoginPage(WebDriver driver) {
-		this.driver=driver;
-		PageFactory.initElements(driver, this);
-		
+		super(driver);
 	}
+
 	@FindBy(id="user-name")
 	private WebElement userNameField;
 	
@@ -22,8 +19,7 @@ public class LoginPage {
 	@FindBy(xpath = "//input[@id='login-button']")
 	private WebElement loginButton;
 	
-	@FindBy(className = "title")
-	private WebElement productsTitle;
+
 	
 	public void login(String username, String password) {
 		userNameField.sendKeys(username);
@@ -36,8 +32,6 @@ public class LoginPage {
 		}
 		loginButton.click();
 	}
-	public String getProductsTitle() {
-		return productsTitle.getText();
-	}
+	
 
 }
